@@ -1,4 +1,4 @@
-import React, { type JSX } from "react";
+import { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, type Variants } from "framer-motion";
 import Data, { type ServiceCardItem } from "../utils/data";
@@ -91,11 +91,10 @@ export default function Services(): JSX.Element {
                   <div className="mb-4 space-y-1">
                     <h3
                       lang={lang}
-                      className={`${
-                        lang === "ja" || lang === "en"
+                      className={`${lang === "ja" || lang === "en"
                           ? "text-[22px]"
                           : "text-2xl"
-                      } font-bold text-[var(--color-brand-red)] transition-colors duration-300 leading-snug`}
+                        } font-bold text-[var(--color-brand-red)] transition-colors duration-300 leading-snug`}
                     >
                       {t(`Services-card${cardNum}T`)}
                     </h3>
@@ -103,11 +102,10 @@ export default function Services(): JSX.Element {
                     {hasSecondaryTitle && (
                       <h4
                         lang={lang}
-                        className={`${
-                          lang === "ja" || lang === "en"
+                        className={`${lang === "ja" || lang === "en"
                             ? "text-[22px]"
                             : "text-2xl"
-                        } font-semibold text-[var(--color-brand-red)] leading-snug`}
+                          } font-semibold text-[var(--color-brand-red)] leading-snug`}
                       >
                         {secondaryTitle}
                       </h4>
