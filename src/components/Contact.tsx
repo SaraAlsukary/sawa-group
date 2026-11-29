@@ -74,7 +74,7 @@ export default function Contact(): React.JSX.Element {
                 console.error("FormSubmit response error:", result);
                 toast.error(
                     result?.message ||
-                        t("Form-error-message", "حدث خطأ أثناء الإرسال، يرجى المحاولة لاحقاً.")
+                    t("Form-error-message", "حدث خطأ أثناء الإرسال، يرجى المحاولة لاحقاً.")
                 );
             }
         } catch (error) {
@@ -122,6 +122,7 @@ export default function Contact(): React.JSX.Element {
                                 {t("Email-form")}
                             </label>
                             <input
+                                dir="ltr"
                                 type="email"
                                 name="user_email"
                                 required
@@ -135,6 +136,7 @@ export default function Contact(): React.JSX.Element {
                                 {t("Phone-form")}
                             </label>
                             <input
+                                dir="ltr"
                                 type="tel"
                                 name="user_number"
                                 required
