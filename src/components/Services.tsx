@@ -1,14 +1,8 @@
 import React, { type JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, type Variants } from "framer-motion";
-import Data from "../utils/data";
+import Data, { type ServiceCardItem } from "../utils/data";
 import ServiceCard from "./ServiceCard";
-
-interface CardDataItem {
-  id: string | number;
-  Image: string | React.ReactNode;
-  [key: string]: unknown;
-}
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -35,7 +29,6 @@ const cardVariants: Variants = {
 
 export default function Services(): JSX.Element {
   const { t, i18n } = useTranslation();
-  // نقل المعرف ليكون داخل المكون حتى يتحدث فور تغيير اللغة
   const lang = i18n.language;
 
   return (
@@ -66,12 +59,15 @@ export default function Services(): JSX.Element {
           viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
-          {(Data as CardDataItem[]).map((cardItem, index) => {
+          {(Data as ServiceCardItem[]).map((cardItem, index) => {
             const cardNum = index + 1;
 
-            // جلب قيمة السطر الثاني والتحقق مما إذا كانت تحتوي على نص حقيقي
-            const secondaryTitle = t(`Services-card${cardNum}T2`, { defaultValue: "" });
-            const hasSecondaryTitle = Boolean(secondaryTitle && secondaryTitle.trim() !== "");
+            const secondaryTitle = t(`Services-card${cardNum}T2`, {
+              defaultValue: "",
+            });
+            const hasSecondaryTitle = Boolean(
+              secondaryTitle && secondaryTitle.trim() !== ""
+            );
 
             return (
               <motion.div
@@ -95,16 +91,23 @@ export default function Services(): JSX.Element {
                   <div className="mb-4 space-y-1">
                     <h3
                       lang={lang}
-                      className={`${lang === "ja" || lang === "en" ? "text-[22px]" : "text-2xl"} font-bold text-[var(--color-brand-red)] transition-colors duration-300 leading-snug`}
+                      className={`${
+                        lang === "ja" || lang === "en"
+                          ? "text-[22px]"
+                          : "text-2xl"
+                      } font-bold text-[var(--color-brand-red)] transition-colors duration-300 leading-snug`}
                     >
                       {t(`Services-card${cardNum}T`)}
                     </h3>
 
-                    {/* إظهار السطر الثاني تلقائياً إذا كان متوفراً في ملف الترجمة */}
                     {hasSecondaryTitle && (
                       <h4
                         lang={lang}
-                        className={`${lang === "ja" || lang === "en" ? "text-[22px]" : "text-2xl"} font-semibold text-[var(--color-brand-red)] leading-snug`}
+                        className={`${
+                          lang === "ja" || lang === "en"
+                            ? "text-[22px]"
+                            : "text-2xl"
+                        } font-semibold text-[var(--color-brand-red)] leading-snug`}
                       >
                         {secondaryTitle}
                       </h4>
@@ -119,6 +122,22 @@ export default function Services(): JSX.Element {
                     {t(`Services-card${cardNum}`)}
                   </p>
                 </div>
+
+                {/* رابط زيارة الموقع المرتبط بالخدمة */}
+                {cardItem.link && cardItem.linkLabelKey && (
+                  <div className="mt-6 pt-4 border-t border-gray-100">
+                    <a
+                      href={cardItem.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      lang={lang}
+                      className="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-[var(--color-brand-red)] hover:underline transition-all"
+                    >
+                      <span>{t(cardItem.linkLabelKey)}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                )}
               </motion.div>
             );
           })}
