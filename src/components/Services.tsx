@@ -74,7 +74,7 @@ export default function Services(): JSX.Element {
                 key={cardItem.id ?? index}
                 variants={cardVariants}
                 whileHover={{ y: -6 }}
-                className="group relative bg-white rounded-3xl p-5 sm:p-7 border border-gray-100 shadow-[0_2px_2px_rgba(0,0,0)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:border-red-600 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative bg-white rounded-3xl p-3.5 sm:p-7 border border-gray-100 shadow-[0_2px_2px_rgba(0,0,0)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:border-red-600 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 <div>
                   {/* رقم البطاقة */}
