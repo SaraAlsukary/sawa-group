@@ -29,7 +29,7 @@ const Card: ServiceCardItem[] = [
   {
     id: "service-3",
     Image: card_03,
-    link: "https://arabics.com",
+    link: "https://arabicsc.com/",
     linkLabelKey: "Visit-arabic-center",
   },
   {
